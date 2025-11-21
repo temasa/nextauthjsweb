@@ -1,4 +1,6 @@
+import Button from "@/components/Button";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 export default function Home() {
   return (
@@ -33,6 +35,13 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+        </div>
+        <div>
+          <Button action={async () => {
+            'use server'
+            console.log('Go to login clicked')
+            redirect('/api/auth/signin')
+          }}>Go to login</Button>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
